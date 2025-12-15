@@ -12,7 +12,8 @@
 # JDH works : AESD_ASSIGNMENTS_VERSION = assignment-3-part-2
 # JDH found this : AESD_ASSIGNMENTS_VERSION = f589d6f
 # JDH QEMU worked but outdate : AESD_ASSIGNMENTS_VERSION = e94de1d 
-AESD_ASSIGNMENTS_VERSION = ecac491
+# JDH REDO original : AESD_ASSIGNMENTS_VERSION = ecac491
+AESD_ASSIGNMENTS_VERSION = 8cc502a 
 # Note: Be sure to reference the *ssh* repository URL here (not https) to work properly
 # with ssh keys and the automated build/test system.
 # Your site should start with git@github.com:
@@ -34,6 +35,7 @@ define AESD_ASSIGNMENTS_INSTALL_TARGET_CMDS
 	$(INSTALL) -m 0755   $(@D)/finder-app/writer  $(TARGET_DIR)/usr/bin
 	$(INSTALL) -m 0755   $(@D)/finder-app/finder.sh  $(TARGET_DIR)/usr/bin
 	$(INSTALL) -m 0755   $(@D)/finder-app/finder-test.sh  $(TARGET_DIR)/usr/bin
+	$(INSTALL) -m 0755   $(@D)/server/aesdsocket-start-stop.sh  $(TARGET_DIR)/etc/init.d/99aesdserver
 endef
 
 $(eval $(generic-package))
